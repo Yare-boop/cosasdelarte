@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cosas del arte</title>
+<meta name="description" content="Flashes para tatuaje, pinturas, artesanías e ilustraciones en grafito.">
+<meta property="og:title" content="Cosas del arte">
+<meta property="og:description" content="Flashes para tatuaje, pinturas, artesanías e ilustraciones en grafito.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#86a7b5;--menta:#c3dca6;--rosa:#e8a2b6;--lila:#8f74a0;--oro:#b8913c;--fondo:#f5f1e8;--tinta:#3a2b40;--carta:#fffdf8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--fondo:#251d2c;--tinta:#f3ecf2;--carta:#352a3e;color-scheme:dark}}
+:root[data-theme=dark]{--fondo:#251d2c;--tinta:#f3ecf2;--carta:#352a3e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 "Nunito Sans",sans-serif}
+header{background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/29px 37px,var(--cielo);color:#2c1f33;text-align:center;padding:22px 16px 18px}
+h1,h2{font-family:Gloock,serif;font-weight:400;margin:0}
+h1{font-size:1.7rem}
+.volante{height:12px;background:radial-gradient(circle at 10px 0,var(--cielo) 11px,transparent 12px) 0 0/20px 12px}
+nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:10px}
+a{color:inherit}
+nav a,button,.subir{font:700 .9rem "Nunito Sans",sans-serif;text-decoration:none;border:2px solid var(--rosa);border-radius:30px;padding:7px 14px;background:none;color:var(--tinta);cursor:pointer}
+nav a[aria-current]{background:var(--rosa);color:#2c1f33}
+main{max-width:720px;margin:auto;padding:8px 16px 40px}
+h2{font-size:1.4rem;margin:8px 0 14px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.book{aspect-ratio:3/4;border-radius:4px 16px 16px 4px;border-left:10px solid var(--lila);background:var(--menta);color:#2c1f33;display:flex;align-items:flex-end;overflow:hidden;position:relative;text-decoration:none}
+.book:nth-child(3n+2){background:var(--rosa)}.book:nth-child(3n){background:var(--cielo)}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book span{position:relative;width:100%;padding:8px;background:#fffdf8e6;font-family:Gloock,serif}
+.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+figure{flex:0 0 86%;margin:0;scroll-snap-align:center;background:var(--carta);border:3px double var(--oro);border-radius:12px;padding:10px;text-align:center}
+figure img{width:100%;height:60vh;object-fit:contain}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+input[type=text]{font:inherit;padding:7px 12px;border:2px solid var(--lila);border-radius:30px;background:var(--carta);color:var(--tinta);min-width:0;flex:1}
+[hidden]{display:none!important}
+.cita{display:inline-block;margin-top:12px;padding:9px 20px;border-radius:30px;background:#fffdf8;color:#2c1f33;font-weight:700;text-decoration:none;border:2px solid var(--rosa)}
+figure img{cursor:zoom-in}
+.flechas{display:flex;justify-content:center;gap:12px}
+.flechas button{font-size:1.2rem;min-width:56px}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#1b1421ee}
+dialog img{display:block;max-width:96vw;max-height:92vh;cursor:zoom-out}
+.admin{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.admin input{font:inherit;padding:7px 12px;border:2px solid var(--lila);border-radius:30px;background:var(--carta);color:var(--tinta);flex:1;min-width:0}
+#aviso,.admin{max-width:720px;margin:18px auto;padding:0 16px}
+</style>
+</head>
+<body>
+<header><h1>Cosas del arte</h1><a class="cita" id="cita" href="https://calendar.app.google/r976Kxen8GdkkEhN8" target="_blank" rel="noopener">Agendar tatuaje</a></header><div class="volante"></div>
+<nav><a href="#flashes">Flashes</a><a href="#pinturas">Pinturas</a><a href="#artesanias">Artesanías</a><a href="#grafito">Grafito</a></nav>
+<main>
+<h2 id="titulo"></h2>
+<div id="vista"></div>
+</main>
+<div class="admin" id="panel" hidden><input id="titulopieza" maxlength="60" placeholder="Título o precio (opcional)" aria-label="Título o precio"><label><button type="button" id="elegir">Subir imagen</button><input type="file" id="archivo" accept="image/*" multiple hidden></label></div>
+<p id="aviso" role="status"></p>
+<div class="admin"><button id="entrar">Administrar</button></div>
+<dialog id="zoom" aria-label="Imagen en grande"><img id="grande" alt=""></dialog>
+<script>
+// ===== TUS IMÁGENES =====
+// Guárdalas en la carpeta "img" (junto a index.html) y escribe sus nombres entre comillas.
+// Ejemplo: imgs:["rosa1.jpg","rosa2.png"]
+// Para ponerle título o precio, usa una barra: imgs:["rosa1.jpg|Rosa fina, $300"]
+const books=[
+ {id:"flores",name:"Flores",imgs:[]},
+ {id:"unicornios",name:"Unicornios",imgs:[]},
+ {id:"felinos",name:"Felinos",imgs:[]},
+ {id:"mini",name:"Mini tattoos",imgs:[]}
+];
+const secciones={
+ pinturas:{name:"Pinturas",imgs:[]},
+ artesanias:{name:"Artesanías",imgs:[]},
+ grafito:{name:"Ilustraciones en grafito",imgs:[]}
+};
+// Para los botones de compra, pega aquí tu WhatsApp ("https://wa.me/52XXXXXXXXXX") o el link de tu Instagram.
+const CONTACTO="https://wa.me/5218181751864";
+const comprar={pinturas:["Adquirir pintura","una pintura"],artesanias:["Adquirir artesanía","una artesanía"],grafito:["Adquirir ilustración","una ilustración"]};
+// ========================
+const CITAS="https://calendar.app.google/r976Kxen8GdkkEhN8";
+const $=id=>document.getElementById(id);
+function el(tag,props,...hijos){const e=Object.assign(document.createElement(tag),props);e.append(...hijos);return e}
+const ruta=n=>{const a=n.split("|")[0].trim();return a.startsWith("https://")?a:"img/"+encodeURIComponent(a)};
+let clave="",nube=[],dueña=false;
+const decir=t=>$("aviso").textContent=t;
+const seccion=id=>secciones[id]||books.find(b=>b.id===id);
+const todas=sec=>sec.imgs.concat(nube.filter(p=>seccion(p.sec)===sec).map(p=>p.url+"|"+p.titulo.replaceAll("|"," ")));
+const texto=n=>(n.split("|")[1]||"").trim();
+function ampliar(src,alt){$("grande").src=src;$("grande").alt=alt;$("zoom").showModal()}
+$("zoom").onclick=()=>$("zoom").close();
+function pintar(){
+ const h=location.hash.slice(1),sec=secciones[h]||books.find(b=>b.id===h),v=$("vista");
+ v.textContent="";
+ $("panel").hidden=!(clave&&sec);
+ dueña=dueña||location.hash==="#admin";$("entrar").hidden=!dueña;
+ $("entrar").textContent=clave?"Salir":"Administrar";
+ document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+(secciones[h]?h:"flashes")));
+ $("titulo").textContent=sec?sec.name:"Books de flashes";
+ const boton=$("cita"),c2=secciones[h]&&comprar[h];
+ boton.hidden=!!c2&&!CONTACTO;
+ boton.textContent=c2?c2[0]:"Agendar tatuaje";
+ boton.href=!c2?CITAS:CONTACTO.includes("wa.me")?CONTACTO+"?text="+encodeURIComponent("Hola, me interesa "+c2[1]+" de tu página"):CONTACTO;
+ if(!sec){v.append(el("div",{className:"books"},...books.map(b=>{const a=el("a",{className:"book",href:"#"+b.id});const p=todas(b)[0];if(p)a.append(el("img",{src:ruta(p),alt:""}));a.append(el("span",{textContent:b.name}));return a})));return}
+ const imgs=todas(sec);
+ if(!imgs.length){v.append(el("p",{textContent:"Muy pronto habrá piezas aquí."}));return}
+ const c=el("div",{className:"carrusel"},...imgs.map((n,i)=>{const t=texto(n),alt=t||sec.name+" "+(i+1);const img=el("img",{src:ruta(n),alt,loading:"lazy",tabIndex:0});img.onclick=()=>ampliar(img.src,alt);img.onkeydown=e=>{if(e.key==="Enter")img.click()};const f=el("figure",{},img,el("figcaption",{textContent:(t?t+" — ":"")+(i+1)+" de "+imgs.length}));if(clave&&n.startsWith("https://")){const b=el("button",{textContent:"Borrar"});b.onclick=()=>{if(b.textContent==="Borrar"){b.textContent="Toca otra vez para borrar";return}pedir("DELETE","?url="+encodeURIComponent(n.split("|")[0]),null,"Imagen borrada.")};f.append(b)}return f}));
+ v.append(c);
+ if(imgs.length>1){const mover=d=>c.scrollBy({left:d*c.clientWidth*.88,behavior:"smooth"});v.append(el("div",{className:"flechas"},el("button",{textContent:"‹",ariaLabel:"Anterior",onclick:()=>mover(-1)}),el("button",{textContent:"›",ariaLabel:"Siguiente",onclick:()=>mover(1)})))}
+}
+async function cargar(){try{const r=await fetch("/api/galeria");if(!r.ok)throw 0;nube=await r.json()}catch(e){decir("No se pudieron cargar las imágenes.")}pintar()}
+async function pedir(method,query,body,listo){
+ const r=await fetch("/api/galeria"+query,{method,body,headers:{"x-clave":encodeURIComponent(clave)}}).catch(()=>null);
+ if(!r||!r.ok){if(r&&r.status===401){clave="";pintar()}decir(r&&r.status===401?"Clave incorrecta. Toca Administrar otra vez.":"No se pudo completar. Intenta de nuevo.");return false}
+ decir(listo);await cargar();return true}
+async function reducir(file){
+ const i=await createImageBitmap(file),k=Math.min(1,1600/Math.max(i.width,i.height));
+ const c=el("canvas",{width:Math.round(i.width*k),height:Math.round(i.height*k)}),x=c.getContext("2d");
+ x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(ok,"image/jpeg",.85))}
+$("entrar").onclick=()=>{clave=clave?"":(prompt("Tu clave")||"");decir(clave?"Entra a una sección o a un book para subir imágenes.":"");pintar()};
+$("elegir").onclick=()=>$("archivo").click();
+$("archivo").onchange=async e=>{const files=[...e.target.files],sec=location.hash.slice(1),t=$("titulopieza").value.trim();e.target.value="";
+ for(const f of files){decir("Subiendo…");let img;try{img=await reducir(f)}catch(err){decir("Ese formato no se pudo leer. Prueba con JPG o PNG.");return}
+  if(!await pedir("POST","?sec="+sec+"&titulo="+encodeURIComponent(t),img,"Imagen subida."))return}
+ $("titulopieza").value=""};
+addEventListener("hashchange",()=>{decir("");pintar()});
+pintar();cargar();
+</script>
+</body>
+</html>
