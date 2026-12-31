@@ -56,7 +56,8 @@ dialog img{display:block;max-width:96vw;max-height:92vh;cursor:zoom-out}
 <h2 id="titulo"></h2>
 <div id="vista"></div>
 </main>
-<div class="admin" id="panel" hidden><input id="titulopieza" maxlength="60" placeholder="Título o precio (opcional)" aria-label="Título o precio"><label><button type="button" id="elegir">Subir imagen</button><input type="file" id="archivo" accept="image/*" multiple hidden></label></div>
+<div class="admin" id="nuevo" hidden><input id="nombrebook" maxlength="40" placeholder="Nombre del book" aria-label="Nombre del book"><button id="crear">Crear book</button></div>
+<div class="admin" id="panel" hidden><button id="borrarbook" hidden>Borrar este book</button><input id="titulopieza" maxlength="60" placeholder="Título o precio (opcional)" aria-label="Título o precio"><label><button type="button" id="elegir">Subir imagen</button><input type="file" id="archivo" accept="image/*" multiple hidden></label></div>
 <p id="aviso" role="status"></p>
 <div class="admin"><button id="entrar">Administrar</button></div>
 <dialog id="zoom" aria-label="Imagen en grande"><img id="grande" alt=""></dialog>
@@ -95,6 +96,9 @@ function pintar(){
  const h=location.hash.slice(1),sec=secciones[h]||books.find(b=>b.id===h),v=$("vista");
  v.textContent="";
  $("panel").hidden=!(clave&&sec);
+ $("nuevo").hidden=!(clave&&!sec);
+ $("borrarbook").hidden=!(sec&&sec.url);
+ $("borrarbook").textContent="Borrar este book";
  dueña=dueña||location.hash==="#admin";$("entrar").hidden=!dueña;
  $("entrar").textContent=clave?"Salir":"Administrar";
  document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+(secciones[h]?h:"flashes")));
@@ -110,7 +114,7 @@ function pintar(){
  v.append(c);
  if(imgs.length>1){const mover=d=>c.scrollBy({left:d*c.clientWidth*.88,behavior:"smooth"});v.append(el("div",{className:"flechas"},el("button",{textContent:"‹",ariaLabel:"Anterior",onclick:()=>mover(-1)}),el("button",{textContent:"›",ariaLabel:"Siguiente",onclick:()=>mover(1)})))}
 }
-async function cargar(){try{const r=await fetch("/api/galeria");if(!r.ok)throw 0;nube=await r.json()}catch(e){decir("No se pudieron cargar las imágenes.")}pintar()}
+async function cargar(){try{const r=await fetch("/api/galeria");if(!r.ok)throw 0;nube=await r.json();books.splice(4,books.length,...nube.filter(p=>p.sec==="_books").map(p=>({id:p.id,name:p.titulo,url:p.url,imgs:[]})))}catch(e){decir("No se pudieron cargar las imágenes.")}pintar()}
 async function pedir(method,query,body,listo){
  const r=await fetch("/api/galeria"+query,{method,body,headers:{"x-clave":encodeURIComponent(clave)}}).catch(()=>null);
  if(!r||!r.ok){if(r&&r.status===401){clave="";pintar()}decir(r&&r.status===401?"Clave incorrecta. Toca Administrar otra vez.":"No se pudo completar. Intenta de nuevo.");return false}
@@ -121,6 +125,12 @@ async function reducir(file){
  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
  return new Promise(ok=>c.toBlob(ok,"image/jpeg",.85))}
 $("entrar").onclick=()=>{clave=clave?"":(prompt("Tu clave")||"");decir(clave?"Entra a una sección o a un book para subir imágenes.":"");pintar()};
+$("crear").onclick=async()=>{const n=$("nombrebook").value.trim();if(!n){decir("Escribe un nombre para el book.");return}
+ $("crear").disabled=true;if(await pedir("POST","?book="+encodeURIComponent(n),null,"Book creado."))$("nombrebook").value="";$("crear").disabled=false};
+$("borrarbook").onclick=async e=>{const b=seccion(location.hash.slice(1)),boton=e.target;
+ if(todas(b).length){decir("Borra primero las imágenes del book.");return}
+ if(boton.textContent!=="Toca otra vez para borrar"){boton.textContent="Toca otra vez para borrar";return}
+ if(await pedir("DELETE","?url="+encodeURIComponent(b.url),null,"Book borrado."))location.hash="flashes"};
 $("elegir").onclick=()=>$("archivo").click();
 $("archivo").onchange=async e=>{const files=[...e.target.files],sec=location.hash.slice(1),t=$("titulopieza").value.trim();e.target.value="";
  for(const f of files){decir("Subiendo…");let img;try{img=await reducir(f)}catch(err){decir("Ese formato no se pudo leer. Prueba con JPG o PNG.");return}
