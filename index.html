@@ -84,7 +84,7 @@ const CITAS="https://calendar.app.google/r976Kxen8GdkkEhN8";
 const $=id=>document.getElementById(id);
 function el(tag,props,...hijos){const e=Object.assign(document.createElement(tag),props);e.append(...hijos);return e}
 const ruta=n=>{const a=n.split("|")[0].trim();return a.startsWith("https://")?a:"img/"+encodeURIComponent(a)};
-let clave="",nube=[],dueña=false;
+let clave="",nube=[],dueña=true;
 const decir=t=>$("aviso").textContent=t;
 const seccion=id=>secciones[id]||books.find(b=>b.id===id);
 const todas=sec=>sec.imgs.concat(nube.filter(p=>seccion(p.sec)===sec).map(p=>p.url+"|"+p.titulo.replaceAll("|"," ")));
